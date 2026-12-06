@@ -1,0 +1,30 @@
+<header class="navbar">
+  <a class="brand" routerLink="/">
+    <span class="brand-icon">SF</span>
+    <span>Feedback<span class="brand-accent">Hub</span></span>
+  </a>
+
+  <nav aria-label="Main navigation">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      View Feedback
+    </a>
+
+    <a
+      class="add-link"
+      routerLink="/add-feedback"
+      routerLinkActive="active">
+      + Add Feedback
+    </a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <p>Student Feedback System · Built with Angular</p>
+</footer>

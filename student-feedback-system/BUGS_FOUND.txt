@@ -1,0 +1,39 @@
+STUDENT FEEDBACK SYSTEM — BUGS FOUND AND FIXES
+
+1. Service method mismatch
+   Issue: The component called getAll(), while the service exposed getFeedbacks().
+   Fix: Added getAll() as a compatible method.
+
+2. Incorrect rating filter
+   Issue: Rating filtering used <= instead of >=.
+   Fix: Ratings now match the selected minimum rating.
+
+3. Incorrect filter return type
+   Issue: The course filter returned an array instead of an Observable.
+   Fix: filterByCourse() now returns an Observable of feedback entries.
+
+4. Missing rating validation
+   Issue: Ratings were not restricted to the range 1–5.
+   Fix: Added required, minimum, maximum, integer, and pattern validation.
+
+5. Hardcoded average rating
+   Issue: The service returned a fixed average instead of calculating it.
+   Fix: Average ratings are calculated from actual feedback entries.
+
+6. Missing average-rating method
+   Issue: The feedback-list component referenced a method that was not implemented.
+   Fix: Added getAverageRating().
+
+7. Filters did not work together
+   Issue: Rating and course filters were not combined correctly.
+   Fix: Implemented combined filtering using the original feedback collection.
+
+8. Missing required-field validation
+   Issue: Empty form fields could be submitted.
+   Fix: Added Angular Reactive Forms validators and submission checks.
+
+Additional improvements:
+- Added professor names to feedback entries.
+- Added sample feedback records.
+- Added course-average displays and rating stars.
+- Added navigation between feedback listing and submission pages.

@@ -1,0 +1,93 @@
+<section class="feedback-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">STUDENT VOICE</p>
+      <h1>Student Feedback</h1>
+      <p class="subtitle">
+        Explore course experiences and professor ratings.
+      </p>
+    </div>
+
+    <div class="overall-rating">
+      <span>Overall Average</span>
+      <strong>{{ getAverageRating() | number:'1.1-2' }} / 5</strong>
+      <span class="stars">★★★★★</span>
+    </div>
+  </div>
+
+  <div class="filter-panel">
+    <div class="filter-field">
+      <label for="ratingFilter">Filter by rating</label>
+      <select
+        id="ratingFilter"
+        [(ngModel)]="selectedRating"
+        (ngModelChange)="onFilterChange()">
+        <option [ngValue]="0">All Ratings</option>
+        <option [ngValue]="5">5 Stars</option>
+        <option [ngValue]="4">4+ Stars</option>
+        <option [ngValue]="3">3+ Stars</option>
+        <option [ngValue]="2">2+ Stars</option>
+        <option [ngValue]="1">1+ Stars</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for="courseFilter">Filter by course</label>
+      <select
+        id="courseFilter"
+        [(ngModel)]="selectedCourse"
+        (ngModelChange)="onFilterChange()">
+        <option value="">All Courses</option>
+        @for (course of courses; track course) {
+          <option [value]="course">{{ course }}</option>
+        }
+      </select>
+    </div>
+
+    <button
+      class="reset-button"
+      type="button"
+      (click)="selectedRating = 0; selectedCourse = ''; onFilterChange()">
+      Reset Filters
+    </button>
+  </div>
+
+  <div class="results-heading">
+    <h2>Feedback Entries</h2>
+    <span>{{ filteredFeedbacks.length }} entries</span>
+  </div>
+
+  @if (filteredFeedbacks.length > 0) {
+    <div class="feedback-grid">
+      @for (feedback of filteredFeedbacks; track feedback.id) {
+        <article class="feedback-card">
+          <div class="card-top">
+            <span class="course-tag">{{ feedback.course }}</span>
+            <span class="date">{{ feedback.date }}</span>
+          </div>
+
+          <h3>{{ feedback.professor }}</h3>
+
+          <div class="rating">
+            <span class="stars">{{ getStars(feedback.rating) }}</span>
+            <strong>{{ feedback.rating }}/5</strong>
+          </div>
+
+          <p class="comment">{{ feedback.comment }}</p>
+
+          <div class="course-average">
+            Course average
+            <strong>
+              {{ getAverageRating(feedback.course) | number:'1.1-2' }}/5
+            </strong>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h3>No feedback found</h3>
+      <p>Try changing your rating or course filters.</p>
+    </div>
+  }
+</section>

@@ -1,0 +1,108 @@
+<section class="form-page">
+  <div class="form-card">
+    <p class="eyebrow">YOUR VOICE MATTERS</p>
+    <h1>Share Your Feedback</h1>
+    <p class="subtitle">
+      Help improve teaching and learning by sharing your experience.
+    </p>
+
+    @if (successMessage) {
+      <div class="message success" role="status">
+        {{ successMessage }}
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="message error" role="alert">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form [formGroup]="feedbackForm" (ngSubmit)="submitFeedback()"
+          novalidate>
+
+      <div class="form-group">
+        <label for="course">Course name *</label>
+        <input
+          id="course"
+          type="text"
+          formControlName="course"
+          placeholder="e.g. Artificial Intelligence"
+          [class.invalid]="f['course'].invalid && f['course'].touched">
+
+        @if (f['course'].hasError('required') && f['course'].touched) {
+          <small class="error-text">Course name is required.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="professor">Professor name *</label>
+        <input
+          id="professor"
+          type="text"
+          formControlName="professor"
+          placeholder="e.g. Dr. Kumar"
+          [class.invalid]="f['professor'].invalid && f['professor'].touched">
+
+        @if (f['professor'].hasError('required') &&
+             f['professor'].touched) {
+          <small class="error-text">Professor name is required.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="rating">Rating (1–5) *</label>
+        <select
+          id="rating"
+          formControlName="rating"
+          [class.invalid]="f['rating'].invalid && f['rating'].touched">
+          <option value="">Select a rating</option>
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Very Good</option>
+          <option value="3">3 - Good</option>
+          <option value="2">2 - Fair</option>
+          <option value="1">1 - Needs Improvement</option>
+        </select>
+
+        @if (f['rating'].invalid && f['rating'].touched) {
+          <small class="error-text">
+            Select a valid rating between 1 and 5.
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="comment">Your comments *</label>
+        <textarea
+          id="comment"
+          rows="5"
+          formControlName="comment"
+          placeholder="Share your experience (at least 5 characters)"
+          [class.invalid]="f['comment'].invalid && f['comment'].touched">
+        </textarea>
+
+        @if (f['comment'].hasError('required') &&
+             f['comment'].touched) {
+          <small class="error-text">Comments are required.</small>
+        }
+
+        @if (f['comment'].hasError('minlength') &&
+             f['comment'].touched) {
+          <small class="error-text">
+            Comments must contain at least 5 characters.
+          </small>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button class="submit-button" type="submit">
+          Submit Feedback
+        </button>
+
+        <button class="cancel-button" type="button" (click)="cancel()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
