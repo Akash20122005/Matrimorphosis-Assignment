@@ -1,0 +1,10 @@
+[
+  { "id": "F101", "name": "Veg Burger", "category": "veg", "price": 120 },
+  { "id": "F102", "name": "Paneer Butter Masala", "category": "veg", "price": 250 },
+  { "id": "F103", "name": "Chicken Biryani", "category": "non-veg", "price": 300 },
+  { "id": "F104", "name": "Grilled Chicken Sandwich", "category": "non-veg", "price": 180 },
+  { "id": "F105", "name": "Cold Coffee", "category": "beverages", "price": 90 },
+  { "id": "F106", "name": "Masala Chai", "category": "beverages", "price": 40 },
+  { "id": "F107", "name": "Veg Fried Rice", "category": "veg", "price": 160 },
+  { "id": "F108", "name": "Fish Fingers", "category": "non-veg", "price": 280 }
+]
