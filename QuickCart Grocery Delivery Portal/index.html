@@ -1,0 +1,309 @@
+<!-- QUICKCART GROCERY DELIVERY PORTAL - VERSION 1 (EXISTING CODE) -->
+<!-- Students must ADD features to this, NOT modify existing code -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCart - Grocery Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">QuickCart</div>
+    <nav>
+        <ul>
+            <li>Home</li>
+            <li>Categories</li>
+            <li>Offers</li>
+            <li>Contact</li>
+        </ul>
+    </nav>
+    <input type="text" placeholder="Search products">
+</header>
+
+<section class="hero">
+    <h1>Fresh Groceries Delivered</h1>
+    <button>Shop Now</button>
+</section>
+
+
+<!-- FEATURE 5: Delivery Information Banner -->
+<section class="delivery-banner">
+    <div>🚚 Free Delivery Above ₹500</div>
+    <div>⏱️ 30 Min Delivery</div>
+    <div>💚 Fresh Guarantee</div>
+</section>
+
+
+<section class="categories">
+    <h2>Categories</h2>
+    <div>Fruits</div>
+    <div>Vegetables</div>
+    <div>Dairy</div>
+    <div>Snacks</div>
+</section>
+
+
+<!-- FEATURE 4: Top Selling Products Section -->
+<section class="top-selling">
+    <h2>Top Selling Products</h2>
+
+    <div class="top-selling-container">
+
+        <div class="top-selling-card">
+            <span class="trending-badge">🔥 Trending</span>
+            <h3>Milk</h3>
+            <p>₹60</p>
+        </div>
+
+        <div class="top-selling-card">
+            <span class="trending-badge">🔥 Trending</span>
+            <h3>Banana</h3>
+            <p>₹50</p>
+        </div>
+
+        <div class="top-selling-card">
+            <span class="trending-badge">🔥 Trending</span>
+            <h3>Chips</h3>
+            <p>₹30</p>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="products">
+
+    <!-- Apple -->
+    <div class="product-card">
+
+        <!-- FEATURE 1: Wishlist -->
+        <input type="checkbox" id="wishlist-apple" class="wishlist-checkbox">
+        <label for="wishlist-apple" class="wishlist-heart" aria-label="Add Apple to wishlist">
+            ♡
+        </label>
+
+        <h3>Apple</h3>
+
+        <!-- FEATURE 2: Availability -->
+        <div class="availability in-stock">
+            ✓ In Stock
+        </div>
+
+        <p>₹120</p>
+
+        <!-- FEATURE 3: Rating -->
+        <div class="product-rating">
+            ★ 4.5 <span>(245 reviews)</span>
+        </div>
+
+        <button>Add To Cart</button>
+    </div>
+
+
+    <!-- Milk -->
+    <div class="product-card">
+
+        <!-- FEATURE 1: Wishlist -->
+        <input type="checkbox" id="wishlist-milk" class="wishlist-checkbox">
+        <label for="wishlist-milk" class="wishlist-heart" aria-label="Add Milk to wishlist">
+            ♡
+        </label>
+
+        <h3>Milk</h3>
+
+        <!-- FEATURE 2: Availability -->
+        <div class="availability in-stock">
+            ✓ In Stock
+        </div>
+
+        <p>₹60</p>
+
+        <!-- FEATURE 3: Rating -->
+        <div class="product-rating">
+            ★ 4.8 <span>(312 reviews)</span>
+        </div>
+
+        <button>Add To Cart</button>
+    </div>
+
+
+    <!-- Bread -->
+    <div class="product-card">
+
+        <!-- FEATURE 1: Wishlist -->
+        <input type="checkbox" id="wishlist-bread" class="wishlist-checkbox">
+        <label for="wishlist-bread" class="wishlist-heart" aria-label="Add Bread to wishlist">
+            ♡
+        </label>
+
+        <h3>Bread</h3>
+
+        <!-- FEATURE 2: Availability -->
+        <div class="availability out-of-stock">
+            ✗ Out of Stock
+        </div>
+
+        <p>₹45</p>
+
+        <!-- FEATURE 3: Rating -->
+        <div class="product-rating">
+            ★ 3.9 <span>(156 reviews)</span>
+        </div>
+
+        <button>Add To Cart</button>
+    </div>
+
+
+    <!-- Orange -->
+    <div class="product-card">
+
+        <!-- FEATURE 1: Wishlist -->
+        <input type="checkbox" id="wishlist-orange" class="wishlist-checkbox">
+        <label for="wishlist-orange" class="wishlist-heart" aria-label="Add Orange to wishlist">
+            ♡
+        </label>
+
+        <h3>Orange</h3>
+
+        <!-- FEATURE 2: Availability -->
+        <div class="availability in-stock">
+            ✓ In Stock
+        </div>
+
+        <p>₹90</p>
+
+        <!-- FEATURE 3: Rating -->
+        <div class="product-rating">
+            ★ 4.6 <span>(298 reviews)</span>
+        </div>
+
+        <button>Add To Cart</button>
+    </div>
+
+
+    <!-- Cheese -->
+    <div class="product-card">
+
+        <!-- FEATURE 1: Wishlist -->
+        <input type="checkbox" id="wishlist-cheese" class="wishlist-checkbox">
+        <label for="wishlist-cheese" class="wishlist-heart" aria-label="Add Cheese to wishlist">
+            ♡
+        </label>
+
+        <h3>Cheese</h3>
+
+        <!-- FEATURE 2: Availability -->
+        <div class="availability limited-stock">
+            ⚠ Limited Stock
+        </div>
+
+        <p>₹180</p>
+
+        <!-- FEATURE 3: Rating -->
+        <div class="product-rating">
+            ★ 4.7 <span>(187 reviews)</span>
+        </div>
+
+        <button>Add To Cart</button>
+    </div>
+
+
+    <!-- Chips -->
+    <div class="product-card">
+
+        <!-- FEATURE 1: Wishlist -->
+        <input type="checkbox" id="wishlist-chips" class="wishlist-checkbox">
+        <label for="wishlist-chips" class="wishlist-heart" aria-label="Add Chips to wishlist">
+            ♡
+        </label>
+
+        <h3>Chips</h3>
+
+        <!-- FEATURE 2: Availability -->
+        <div class="availability in-stock">
+            ✓ In Stock
+        </div>
+
+        <p>₹30</p>
+
+        <!-- FEATURE 3: Rating -->
+        <div class="product-rating">
+            ★ 4.2 <span>(423 reviews)</span>
+        </div>
+
+        <button>Add To Cart</button>
+    </div>
+
+
+    <!-- Banana -->
+    <div class="product-card">
+
+        <!-- FEATURE 1: Wishlist -->
+        <input type="checkbox" id="wishlist-banana" class="wishlist-checkbox">
+        <label for="wishlist-banana" class="wishlist-heart" aria-label="Add Banana to wishlist">
+            ♡
+        </label>
+
+        <h3>Banana</h3>
+
+        <!-- FEATURE 2: Availability -->
+        <div class="availability in-stock">
+            ✓ In Stock
+        </div>
+
+        <p>₹50</p>
+
+        <!-- FEATURE 3: Rating -->
+        <div class="product-rating">
+            ★ 4.9 <span>(334 reviews)</span>
+        </div>
+
+        <button>Add To Cart</button>
+    </div>
+
+
+    <!-- Butter -->
+    <div class="product-card">
+
+        <!-- FEATURE 1: Wishlist -->
+        <input type="checkbox" id="wishlist-butter" class="wishlist-checkbox">
+        <label for="wishlist-butter" class="wishlist-heart" aria-label="Add Butter to wishlist">
+            ♡
+        </label>
+
+        <h3>Butter</h3>
+
+        <!-- FEATURE 2: Availability -->
+        <div class="availability limited-stock">
+            ⚠ Limited Stock
+        </div>
+
+        <p>₹75</p>
+
+        <!-- FEATURE 3: Rating -->
+        <div class="product-rating">
+            ★ 4.4 <span>(201 reviews)</span>
+        </div>
+
+        <button>Add To Cart</button>
+    </div>
+
+</section>
+
+
+<section class="reviews">
+    <h2>Customer Reviews</h2>
+    <p>Excellent Service!</p>
+</section>
+
+
+<footer>
+    <p>About Us | Contact Us | Social Links</p>
+</footer>
+
+</body>
+</html>
