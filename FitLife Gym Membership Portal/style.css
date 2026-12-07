@@ -1,0 +1,264 @@
+/* ==================== BASE & V1 STYLES ==================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: #f7f9fa;
+  color: #333333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.header {
+  text-align: center;
+  padding: 40px 20px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1a202c;
+  letter-spacing: -0.5px;
+}
+
+.tagline {
+  color: #718096;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.pricing-section {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #2d3748;
+}
+
+.pricing-container {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.pricing-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 32px 24px;
+  flex: 1;
+  max-width: 420px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 12px;
+}
+
+.plan-price {
+  font-size: 36px;
+  font-weight: 800;
+  color: #2b6cb0;
+  margin-bottom: 24px;
+}
+
+.plan-price span {
+  font-size: 16px;
+  font-weight: 400;
+  color: #718096;
+}
+
+.btn-join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* Feature 4: Touch targets minimum 44px height */
+  background-color: #2b6cb0;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 10px 20px;
+  margin-top: auto;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.btn-join:hover {
+  background-color: #2c5282;
+}
+
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 14px;
+  color: #a0aec0;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 60px;
+}
+
+/* ==================== FEATURE 1: POPULAR PLAN BADGE ==================== */
+.badge-popular {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: #ffc107;
+  color: #333333;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ==================== FEATURE 2: MEMBERSHIP BENEFITS ==================== */
+.membership-benefits {
+  margin-bottom: 24px;
+}
+
+.benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #edf2f7;
+}
+
+.benefit-item:last-child {
+  border-bottom: none;
+}
+
+.status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  font-weight: bold;
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.benefit-item.included .status-icon {
+  color: #38a169;
+}
+
+.benefit-item.not-included {
+  color: #718096;
+}
+
+.benefit-item.not-included .status-icon {
+  color: #e53e3e;
+}
+
+/* ==================== FEATURE 3: TESTIMONIALS SECTION ==================== */
+.testimonials-section {
+  max-width: 1100px;
+  margin: 60px auto 40px;
+  padding: 0 20px;
+}
+
+.testimonials-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Desktop (≥768px): 3 columns */
+  gap: 20px;
+}
+
+.testimonial-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.member-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.member-feedback {
+  font-size: 15px;
+  color: #4a5568;
+  font-style: italic;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.member-rating {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+/* ==================== FEATURE 4: MOBILE RESPONSIVENESS ==================== */
+
+/* Tablet: 600px - 767px (Testimonials in 2 columns) */
+@media (min-width: 600px) and (max-width: 767px) {
+  .testimonials-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile: < 600px (1 membership plan per row, 1 testimonial column, readable fonts) */
+@media (max-width: 599px) {
+  body {
+    font-size: 16px; /* Minimum 16px readable text */
+  }
+
+  .pricing-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pricing-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .benefit-item {
+    font-size: 16px;
+  }
+
+  .testimonials-container {
+    grid-template-columns: 1fr; /* Stack vertically (1 column) */
+  }
+
+  .member-feedback {
+    font-size: 16px;
+  }
+
+  .btn-join {
+    min-height: 44px; /* Touch targets minimum 44px */
+    font-size: 16px;
+  }
+}
