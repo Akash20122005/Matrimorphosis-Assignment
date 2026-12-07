@@ -1,0 +1,26 @@
+
+<div class="detail-container" *ngIf="event; else eventNotFound">
+  <a routerLink="/" class="back-link">← Back to Events</a>
+
+  <div class="detail-card">
+    <h1>{{ event.title }}</h1>
+
+    <p><strong>Event ID:</strong> {{ event.id }}</p>
+    <p><strong>Date:</strong> {{ event.date }}</p>
+    <p><strong>Category:</strong> {{ event.category }}</p>
+    <p><strong>Location:</strong> {{ event.location }}</p>
+
+    <div class="description">
+      <h3>Description</h3>
+      <p>{{ event.description }}</p>
+    </div>
+  </div>
+</div>
+
+<ng-template #eventNotFound>
+  <div class="detail-container">
+    <h2>Event not found</h2>
+    <p>The requested event does not exist.</p>
+    <a routerLink="/" class="back-link">← Back to Events</a>
+  </div>
+</ng-template>
