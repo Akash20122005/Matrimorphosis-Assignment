@@ -1,0 +1,88 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px max(4%, calc((100% - 1100px) / 2));
+  background: #172554;
+  color: #fff;
+}
+
+.brand {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.navbar-subtitle {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+router-outlet {
+  display: contents;
+}
+
+.footer {
+  margin-top: auto;
+  padding: 20px;
+  color: #64748b;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+header .brand {
+  display: inline-block;
+  font-size: 28px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+header p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+main {
+  min-height: 70vh;
+}
+
+footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  color: #64748b;
+}

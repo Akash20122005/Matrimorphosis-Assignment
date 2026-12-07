@@ -1,0 +1,301 @@
+<div class="container">
+  <a routerLink="/" class="back-link">← Back to all posts</a>
+
+  @if (loadingPost && !post) {
+    <p class="loading-message">Loading blog post...</p>
+  }
+
+  @if (error && !post && !loadingPost) {
+    <div class="error-message" role="alert">
+      {{ error }}
+    </div>
+  }
+
+  @if (post) {
+    <article class="post-detail">
+      <span class="category">{{ post.category }}</span>
+
+      @if (!editing) {
+        <h1>{{ post.title }}</h1>
+
+        <p class="post-meta">
+          By {{ post.author }} · {{ post.date }}
+        </p>
+
+        <div class="post-content">
+          {{ post.content }}
+        </div>
+      }
+
+      @if (editing) {
+        <section class="edit-post-section">
+          <h2>Edit Post</h2>
+
+          <form [formGroup]="editForm" (ngSubmit)="savePost()">
+            <div class="form-group">
+              <label for="edit-title">Post Title</label>
+
+              <input
+                id="edit-title"
+                type="text"
+                formControlName="title"
+                placeholder="Enter post title"
+              />
+
+              @if (
+                editForm.controls.title.touched &&
+                editForm.controls.title.hasError('required')
+              ) {
+                <small class="field-error">
+                  Title is required.
+                </small>
+              }
+
+              @if (
+                editForm.controls.title.touched &&
+                editForm.controls.title.hasError('minlength')
+              ) {
+                <small class="field-error">
+                  Title must contain at least 3 characters.
+                </small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="edit-content">Post Content</label>
+
+              <textarea
+                id="edit-content"
+                formControlName="content"
+                rows="8"
+                placeholder="Enter post content"
+              ></textarea>
+
+              @if (
+                editForm.controls.content.touched &&
+                editForm.controls.content.hasError('required')
+              ) {
+                <small class="field-error">
+                  Content is required.
+                </small>
+              }
+
+              @if (
+                editForm.controls.content.touched &&
+                editForm.controls.content.hasError('minlength')
+              ) {
+                <small class="field-error">
+                  Content must contain at least 10 characters.
+                </small>
+              }
+            </div>
+
+            <div class="edit-actions">
+              <button
+                type="submit"
+                class="save-button"
+                [disabled]="savingPost"
+              >
+                {{ savingPost ? 'Saving...' : 'Save Changes' }}
+              </button>
+
+              <button
+                type="button"
+                class="cancel-button"
+                [disabled]="savingPost"
+                (click)="cancelEditing()"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </section>
+      }
+
+      <div class="post-actions">
+        <span class="comment-count">
+          Comments: {{ commentsCount() }}
+        </span>
+
+        @if (canEditPost()) {
+          @if (!editing) {
+            <button
+              type="button"
+              class="edit-button"
+              (click)="startEditing()"
+            >
+              Edit Post
+            </button>
+          }
+
+          <button
+            type="button"
+            class="delete-button"
+            [disabled]="editing"
+            (click)="deletePost()"
+          >
+            Delete Post
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="login-button"
+            (click)="loginAsPostAuthor()"
+          >
+            Demo: Login as {{ post.author }}
+          </button>
+        }
+
+        @if (currentUser()) {
+          <button
+            type="button"
+            class="logout-button"
+            (click)="logout()"
+          >
+            Logout
+          </button>
+        }
+      </div>
+    </article>
+
+    @if (successMessage) {
+      <div class="success-message" role="status">
+        {{ successMessage }}
+      </div>
+    }
+
+    @if (error && post) {
+      <div class="error-message" role="alert">
+        {{ error }}
+      </div>
+    }
+
+    <section class="comments-section">
+      <h2>Comments ({{ commentsCount() }})</h2>
+
+      @if (loadingComments) {
+        <p class="loading-message">Loading comments...</p>
+      }
+
+      @if (commentsError) {
+        <div class="error-message" role="alert">
+          {{ commentsError }}
+        </div>
+      }
+
+      @if (!loadingComments && comments().length === 0) {
+        <p class="empty-message">
+          No comments yet. Be the first to comment!
+        </p>
+      }
+
+      @for (comment of comments(); track comment.id) {
+        <article class="comment-card">
+          <div class="comment-header">
+            <strong>{{ comment.author }}</strong>
+            <span class="comment-date">{{ comment.date }}</span>
+          </div>
+
+          <p class="comment-content">{{ comment.content }}</p>
+        </article>
+      }
+
+      <section class="comment-form-section">
+        <h3>Leave a Comment</h3>
+
+        <form [formGroup]="commentForm" (ngSubmit)="submitComment()">
+          <div class="form-group">
+            <label for="comment-author">Name</label>
+
+            <input
+              id="comment-author"
+              type="text"
+              formControlName="author"
+              placeholder="Enter your name"
+            />
+
+            @if (
+              commentForm.controls.author.touched &&
+              commentForm.controls.author.hasError('required')
+            ) {
+              <small class="field-error">Name is required.</small>
+            }
+
+            @if (
+              commentForm.controls.author.touched &&
+              commentForm.controls.author.hasError('minlength')
+            ) {
+              <small class="field-error">
+                Name must contain at least 2 characters.
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="comment-email">Email</label>
+
+            <input
+              id="comment-email"
+              type="email"
+              formControlName="email"
+              placeholder="Enter your email"
+            />
+
+            @if (
+              commentForm.controls.email.touched &&
+              commentForm.controls.email.hasError('required')
+            ) {
+              <small class="field-error">Email is required.</small>
+            }
+
+            @if (
+              commentForm.controls.email.touched &&
+              commentForm.controls.email.hasError('email')
+            ) {
+              <small class="field-error">
+                Please enter a valid email address.
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="comment-content">Comment</label>
+
+            <textarea
+              id="comment-content"
+              formControlName="content"
+              rows="4"
+              placeholder="Write your comment (minimum 10 characters)"
+            ></textarea>
+
+            @if (
+              commentForm.controls.content.touched &&
+              commentForm.controls.content.hasError('required')
+            ) {
+              <small class="field-error">
+                Comment is required.
+              </small>
+            }
+
+            @if (
+              commentForm.controls.content.touched &&
+              commentForm.controls.content.hasError('minlength')
+            ) {
+              <small class="field-error">
+                Comment must contain at least 10 characters.
+              </small>
+            }
+          </div>
+
+          <button
+            type="submit"
+            class="submit-button"
+            [disabled]="submitting"
+          >
+            {{ submitting ? 'Submitting...' : 'Submit Comment' }}
+          </button>
+        </form>
+      </section>
+    </section>
+  }
+</div>

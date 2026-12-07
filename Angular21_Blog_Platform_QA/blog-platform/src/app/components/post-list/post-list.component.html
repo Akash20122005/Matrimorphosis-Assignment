@@ -1,0 +1,57 @@
+<div class="container">
+  <header class="page-header">
+    <h1>Blog Posts</h1>
+    <p>Explore articles, ideas, and stories from our writers.</p>
+  </header>
+
+  @if (error) {
+    <div class="alert alert-danger" role="alert">
+      {{ error }}
+      <button
+        type="button"
+        class="retry-button"
+        (click)="loadPosts()">
+        Try Again
+      </button>
+    </div>
+  }
+
+  @if (loading) {
+    <p class="status-message" role="status">
+      Loading posts...
+    </p>
+  } @else if (posts.length === 0 && !error) {
+    <p class="status-message">
+      No blog posts available.
+    </p>
+  } @else if (posts.length > 0) {
+    <div class="posts-grid">
+      @for (post of posts; track post.id) {
+        <article class="post-card">
+          <span class="category">{{ post.category }}</span>
+
+          <h2>
+            <a [routerLink]="['/post', post.id]">
+              {{ post.title }}
+            </a>
+          </h2>
+
+          <p class="post-meta">
+            By {{ post.author }} · {{ post.date }}
+          </p>
+
+          <p class="post-excerpt">{{ post.content }}</p>
+
+          <div class="post-footer">
+            <span>Comments: {{ post.commentCount }}</span>
+            <a
+              class="read-more"
+              [routerLink]="['/post', post.id]">
+              Read more →
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</div>
