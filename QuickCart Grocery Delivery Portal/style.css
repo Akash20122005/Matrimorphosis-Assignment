@@ -1,0 +1,439 @@
+/* QUICKCART GROCERY DELIVERY PORTAL - VERSION 1 (EXISTING CODE) */
+/* Students must ADD styles for new features, NOT modify existing code */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 20px;
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+}
+
+nav ul li {
+    color: white;
+    cursor: pointer;
+}
+
+header input {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    width: 200px;
+}
+
+.hero {
+    padding: 40px;
+    text-align: center;
+    background-color: #e3f2fd;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.hero button {
+    padding: 12px 24px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    background-color: white;
+    margin: 10px;
+}
+
+.categories h2 {
+    width: 100%;
+}
+
+.categories div {
+    padding: 12px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    margin: 10px;
+}
+
+.product-card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    width: 220px;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.product-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.product-card p {
+    font-size: 16px;
+    color: #4CAF50;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product-card button {
+    width: 100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.product-card button:hover {
+    background-color: #45a049;
+}
+
+.reviews {
+    padding: 20px;
+    background-color: white;
+    margin: 10px;
+    text-align: center;
+}
+
+.reviews h2 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: white;
+}
+
+
+/* ========================================================= */
+/* FEATURE 1: WISHLIST FUNCTIONALITY                        */
+/* ========================================================= */
+
+.product-card {
+    position: relative;
+}
+
+.wishlist-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wishlist-heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7f8c8d;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.wishlist-heart:hover {
+    background-color: #f5f5f5;
+}
+
+.wishlist-checkbox:checked + .wishlist-heart {
+    color: #e74c3c;
+}
+
+.wishlist-checkbox:checked + .wishlist-heart::after {
+    content: "♥";
+}
+
+.wishlist-checkbox:checked + .wishlist-heart {
+    font-size: 0;
+}
+
+.wishlist-checkbox:checked + .wishlist-heart::after {
+    font-size: 24px;
+}
+
+
+/* ========================================================= */
+/* FEATURE 2: PRODUCT AVAILABILITY INDICATOR                */
+/* ========================================================= */
+
+.availability {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.in-stock {
+    color: #2e7d32;
+    background-color: #e8f5e9;
+}
+
+.limited-stock {
+    color: #856404;
+    background-color: #fff8d6;
+}
+
+.out-of-stock {
+    color: #c62828;
+    background-color: #ffebee;
+}
+
+
+/* ========================================================= */
+/* FEATURE 3: CUSTOMER RATING SYSTEM                        */
+/* ========================================================= */
+
+.product-rating {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #f39c12;
+}
+
+.product-rating span {
+    color: #555;
+    font-weight: normal;
+}
+
+
+/* ========================================================= */
+/* FEATURE 4: TOP SELLING PRODUCTS                          */
+/* ========================================================= */
+
+.top-selling {
+    margin: 10px;
+    padding: 25px 20px;
+    background-color: #e3f2fd;
+}
+
+.top-selling h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.top-selling-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.top-selling-card {
+    position: relative;
+    padding: 35px 20px 20px;
+    background-color: white;
+    border: 2px solid #2196F3;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.top-selling-card h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.top-selling-card p {
+    color: #4CAF50;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.trending-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 5px 8px;
+    background-color: #ff9800;
+    color: white;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* ========================================================= */
+/* FEATURE 5: DELIVERY INFORMATION BANNER                  */
+/* ========================================================= */
+
+.delivery-banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    padding: 12px 20px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* ========================================================= */
+/* FEATURE 6: RESPONSIVE IMPROVEMENTS                        */
+/* ========================================================= */
+
+/* Desktop: 4 product columns */
+@media (min-width: 768px) {
+
+    .products {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .product-card {
+        width: auto;
+    }
+
+}
+
+
+/* Tablet: 2 product columns */
+@media (min-width: 600px) and (max-width: 767px) {
+
+    .products {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-card {
+        width: auto;
+    }
+
+    .top-selling-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .delivery-banner {
+        gap: 15px;
+    }
+
+}
+
+
+/* Mobile: 1 product column */
+@media (max-width: 599px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    header input {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .hero {
+        padding: 30px 15px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .categories {
+        flex-wrap: wrap;
+    }
+
+    .categories h2 {
+        width: 100%;
+    }
+
+    .categories div {
+        min-width: 45%;
+    }
+
+    .delivery-banner {
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .top-selling-container {
+        grid-template-columns: 1fr;
+    }
+
+    .products {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .product-card {
+        width: 100%;
+    }
+
+    .product-card button {
+        min-height: 44px;
+    }
+
+    .wishlist-heart {
+        width: 44px;
+        height: 44px;
+    }
+
+}
