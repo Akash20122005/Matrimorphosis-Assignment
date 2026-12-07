@@ -1,0 +1,65 @@
+
+<div class="poll-container">
+  <header class="poll-header">
+    <h1>Live Polling System</h1>
+    <p>Cast your vote and see the results instantly.</p>
+  </header>
+
+  <section class="poll-card">
+    <h2>{{ pollQuestion }}</h2>
+
+    <p class="total-votes">
+      Total votes: <strong>{{ totalVotes() }}</strong>
+    </p>
+
+    <div class="options-list">
+      @for (option of options; track option.id; let i = $index) {
+        <div class="option-card">
+          <div class="option-heading">
+            <span class="option-name">{{ option.name }}</span>
+            <span class="option-result">
+              {{ getPercentage(i) }}% ({{ votes()[i] }} votes)
+            </span>
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            [attr.aria-label]="option.name + ' vote percentage'"
+            [attr.aria-valuenow]="getPercentage(i)"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div
+              class="progress-fill"
+              [style.width.%]="getPercentage(i)"
+            ></div>
+          </div>
+
+          <button
+            type="button"
+            class="vote-button"
+            [disabled]="hasVoted()"
+            (click)="vote(i)"
+          >
+            {{ hasVoted() ? 'Voting completed' : 'Vote for ' + option.name }}
+          </button>
+        </div>
+      }
+    </div>
+
+    @if (hasVoted()) {
+      <p class="success-message" role="status">
+        Thank you! Your vote has been recorded.
+      </p>
+    }
+
+    <button
+      type="button"
+      class="reset-button"
+      (click)="resetPoll()"
+    >
+      Reset Poll
+    </button>
+  </section>
+</div>
