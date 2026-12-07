@@ -1,0 +1,24 @@
+
+<div class="filter-container">
+  <input
+    type="text"
+    placeholder="Search events..."
+    [(ngModel)]="search"
+    (ngModelChange)="onFilterChange()"
+  />
+
+  <select
+    [(ngModel)]="category"
+    (ngModelChange)="onFilterChange()"
+  >
+    <option value="">All Categories</option>
+    <option value="tech">Technology</option>
+    <option value="hr">HR</option>
+    <option value="fun">Fun</option>
+    <option value="training">Training</option>
+  </select>
+
+  <button type="button" (click)="onClearFilters()">
+    Clear Filters
+  </button>
+</div>
