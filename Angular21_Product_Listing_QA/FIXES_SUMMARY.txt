@@ -1,0 +1,77 @@
+ANGULAR 21 PRODUCT LISTING - FIXES SUMMARY
+==========================================
+
+Project: Product Listing QA Testing & Bug Fixing
+Framework: Angular 21 (standalone components)
+
+FIXES IMPLEMENTED
+-----------------
+1. Cart count observable initialized
+   - Connected cartCount$ in ProductListComponent to CartService.cartCount$.
+   - Used the async pipe in the header to display the current cart count.
+
+2. Category filtering corrected
+   - Added category filtering for Electronics and Furniture.
+   - Selecting All Products displays the full product list.
+   - Updated totalCount whenever the displayed product list changes.
+
+3. Add-to-cart feedback added
+   - Displays a success message after adding an in-stock product.
+   - Prevents out-of-stock products from being added.
+
+4. Out-of-stock protection
+   - The Add to Cart button is disabled when product.stock <= 0.
+   - Phone is shown as Out of Stock and cannot be added.
+
+5. Product listing layout improved
+   - Added responsive product-card grid styling.
+   - Improved spacing, cards, buttons, filter controls, and mobile layout.
+
+VERIFICATION RESULTS
+--------------------
+The following checks were reported as passed during manual browser testing:
+[PASS] Electronics filter displays Laptop and Phone; total count is 2.
+[PASS] Furniture filter displays Desk and Chair; total count is 2.
+[PASS] All Products displays all 4 products; total count is 4.
+[PASS] Phone's Out of Stock button is disabled.
+[PASS] Adding Laptop to cart updates the cart count from 0 to 1.
+[PASS] Success feedback appears after adding Laptop to cart.
+[PASS] Product images were visible in the latest browser screenshot.
+
+FILES TO INCLUDE
+----------------
+Include the project source and configuration files, including:
+- src/app/models/product.model.ts
+- src/app/services/product.service.ts
+- src/app/services/cart.service.ts
+- src/app/components/product-list/product-list.component.ts
+- src/app/components/product-list/product-list.component.html
+- src/app/components/product-list/product-list.component.css
+- src/app/app.ts
+- src/app/app.html
+- src/app/app.css
+- src/styles.css
+- package.json
+- package-lock.json (if present)
+- angular.json
+- tsconfig*.json files
+- public/laptop.jpg
+- public/phone.jpg
+- public/desk.jpg
+- public/chair.jpg
+
+SCREENSHOTS TO ADD
+------------------
+Create a screenshots folder in the submission folder and save genuine screenshots
+from your browser showing:
+1. All four products, total count 4, and cart count.
+2. Electronics selected with two products and total count 2.
+3. Furniture selected with two products and total count 2.
+4. Add-to-cart success message and cart count 1.
+5. Phone's disabled Out of Stock button.
+
+IMPORTANT
+---------
+The verification results above reflect the checks reported by the user. Capture
+and include the actual screenshots before submission. Do not include node_modules
+in the ZIP; it is large and can be recreated with npm install.
